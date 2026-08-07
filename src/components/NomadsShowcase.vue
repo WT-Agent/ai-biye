@@ -2,10 +2,10 @@
   <section class="nomads-showcase-section">
     <div class="showcase-header">
       <div class="header-left">
-        <h2 class="showcase-title">毕业鉴定与致谢感言实战模板库</h2>
-        <p class="showcase-subtitle">精选毕业生登记表、毕业论文致谢与典礼发言，点击“一键套用”快速生成</p>
+        <h2 class="showcase-title">实战案例与模板库 (Nomads Showcase)</h2>
+        <p class="showcase-subtitle">精选高频实战场景，点击“一键套用”快速生成高质量结果</p>
       </div>
-      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个毕业文案模板</span>
+      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个实战模板</span>
     </div>
 
     <div class="showcase-grid">
@@ -16,7 +16,7 @@
       >
         <div class="card-header">
           <span class="scenario-tag">{{ item.tag }}</span>
-          <span class="usage-count">{{ item.usageCount }} 次生成</span>
+          <span class="usage-count">{{ item.usageCount }} 次应用</span>
         </div>
 
         <div class="card-content">
@@ -41,8 +41,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+const props = defineProps<{
+  appTitle?: string;
+  isImage?: boolean;
+}>();
+
 const emit = defineEmits<{
-  (e: 'apply-template', payload: { prompt: string; docType?: string; degreeLevel?: string }): void;
+  (e: 'apply-template', payload: { prompt: string; style?: string }): void;
 }>();
 
 export interface ShowcaseItem {
@@ -50,73 +55,105 @@ export interface ShowcaseItem {
   tag: string;
   title: string;
   prompt: string;
-  docType?: string;
-  degreeLevel?: string;
+  style?: string;
   usageCount: string;
 }
 
-const showcaseItems = computed<ShowcaseItem[]>(() => [
-  {
-    id: 'biye-1',
-    tag: '自我鉴定',
-    title: '本科毕业生登记表自我鉴定',
-    prompt: '撰写一份 800 字本科毕业生登记表自我鉴定，涵盖思想政治、专业学习、社团学生会经历及不足展望，格式规范严谨。',
-    docType: '毕业生登记表自我鉴定',
-    degreeLevel: '本科学士',
-    usageCount: '65.2k'
-  },
-  {
-    id: 'biye-2',
-    tag: '论文致谢',
-    title: '工科硕士毕业论文深情致谢词',
-    prompt: '写一份 1000 字硕士毕业论文致谢，深情感谢导师在算法指导上的谆谆教诲、实验室师兄师弟的协助及父母无私支持。',
-    docType: '毕业论文致谢词',
-    degreeLevel: '硕士研究生',
-    usageCount: '58.7k'
-  },
-  {
-    id: 'biye-3',
-    tag: '典礼发言',
-    title: '毕业典礼优秀毕业生代表发言稿',
-    prompt: '为大学毕业典礼撰写 5 分钟学生代表发言稿，回顾四年青春时光、表达对母校的恋恋不舍与迈向社会的奋斗抱负。',
-    docType: '毕业典礼/晚会学生代表发言',
-    degreeLevel: '本科学士',
-    usageCount: '49.3k'
-  },
-  {
-    id: 'biye-4',
-    tag: '博士致谢',
-    title: '博士论文答辩致谢与冷暖求索感悟',
-    prompt: '博士毕业论文致谢词，回顾五年科研苦读的孤独与坚守、致敬学术引路人导师，感念深夜实验室的明灯。',
-    docType: '毕业论文致谢词',
-    degreeLevel: '博士研究生',
-    usageCount: '34.1k'
-  },
-  {
-    id: 'biye-5',
-    tag: '同窗寄语',
-    title: '毕业季宿舍室友与同桌同学纪念寄语',
-    prompt: '写给大学四年初段同宿舍室友的真挚毕业纪念册寄语，回忆一起熬夜期末复习、食堂干饭的青春片段，祝愿未来锦绣。',
-    docType: '毕业季同学纪念册寄语',
-    degreeLevel: '本科学士',
-    usageCount: '41.6k'
-  },
-  {
-    id: 'biye-6',
-    tag: '高职鉴定',
-    title: '高职专科顶岗实习毕业生自我鉴定',
-    prompt: '高职院校毕业生登记表鉴定，重点突出专业技能实训、企业顶岗实习表现、职业素养养成与吃苦耐劳精神。',
-    docType: '毕业生登记表自我鉴定',
-    degreeLevel: '专科高职',
-    usageCount: '38.9k'
+// 模拟实战案例数据库（支持根据文本/图像类及应用主题切换）
+const showcaseItems = computed<ShowcaseItem[]>(() => {
+  if (props.isImage) {
+    return [
+      {
+        id: 'img-1',
+        tag: '写真肖像',
+        title: '商务精英形象照',
+        prompt: '高端写字楼背景，身穿深蓝色西装，眼神自信专注，赛博朋克光影效果',
+        style: '<photography>',
+        usageCount: '18.5k'
+      },
+      {
+        id: 'img-2',
+        tag: '概念插画',
+        title: '未来科幻城市海报',
+        prompt: '霓虹灯光的赛博朋克立体城市，飞行汽车，高品质概念插画，8k分辨率',
+        style: '<illustration>',
+        usageCount: '24.1k'
+      },
+      {
+        id: 'img-3',
+        tag: '二次元动漫',
+        title: '日系国潮动漫角色',
+        prompt: '穿着现代汉服的国风少年，手持纸伞，水彩漫感，唯美光感与柔光滤镜',
+        style: '<anime>',
+        usageCount: '15.9k'
+      },
+      {
+        id: 'img-4',
+        tag: '水彩艺术',
+        title: '治愈系自然风景画',
+        prompt: '晨雾中的森林湖泊，阳光穿透树林，水彩渐变质感，温馨治愈风格',
+        style: '<watercolor>',
+        usageCount: '12.3k'
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'text-1',
+        tag: '职场总结',
+        title: '周报 OKR 成果提炼',
+        prompt: '本周完成了核心模块优化与线上异常排查，请帮我梳理为具备量化指标的 OKR 汇报文案',
+        style: '专业干练，结果导向',
+        usageCount: '32.8k'
+      },
+      {
+        id: 'text-2',
+        tag: '高情商沟通',
+        title: '拒绝不合理加班话术',
+        prompt: '领导在周末突然布置非紧急任务，如何高情商、委婉且有理有据地推迟到工作日处理？',
+        style: '高情商，委婉，有情调',
+        usageCount: '28.4k'
+      },
+      {
+        id: 'text-3',
+        tag: '短视频文案',
+        title: '知识干货吸睛开头',
+        prompt: '准备制作一条关于高效学习法的短视频，设计 3 个能在前 3 秒留住用户的爆款口播开头',
+        style: '专业干练，结果导向',
+        usageCount: '45.1k'
+      },
+      {
+        id: 'text-4',
+        tag: '商务公文',
+        title: '跨部门协同申请函',
+        prompt: '因项目上线需要研发部门配合联调，撰写一份正式、严谨且明确时间节点的协同申请书',
+        style: '专业干练，结果导向',
+        usageCount: '19.7k'
+      },
+      {
+        id: 'text-5',
+        tag: '小红书种草',
+        title: '实战干货笔记排版',
+        prompt: '分享 5 个提升日常工作效率的文字工具，语言亲切，搭配吸引人的标题与 Emoji 排版',
+        style: '高情商，委婉，有情调',
+        usageCount: '36.2k'
+      },
+      {
+        id: 'text-6',
+        tag: '学术润色',
+        title: '论文摘要与结论重构',
+        prompt: '将以下粗糙的研究结论重写为学术规范、逻辑严密且无语法语病的论文摘要总结',
+        style: '专业干练，结果导向',
+        usageCount: '22.0k'
+      }
+    ];
   }
-]);
+});
 
 function applyTemplate(item: ShowcaseItem) {
   emit('apply-template', {
     prompt: item.prompt,
-    docType: item.docType,
-    degreeLevel: item.degreeLevel
+    style: item.style
   });
 }
 </script>
